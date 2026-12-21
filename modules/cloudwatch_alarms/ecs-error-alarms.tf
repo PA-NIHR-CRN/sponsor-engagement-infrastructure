@@ -26,6 +26,16 @@ resource "aws_cloudwatch_metric_alarm" "ecs_error_alarm" {
 
   treat_missing_data = "notBreaching"
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.app}-web-error-alarm"
     Environment = var.env
@@ -65,6 +75,16 @@ resource "aws_cloudwatch_metric_alarm" "error_alarm" {
 
   treat_missing_data = "notBreaching"
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.app}-ingest-error-alarm"
     Environment = var.env
@@ -101,6 +121,16 @@ resource "aws_cloudwatch_metric_alarm" "notify_error_alarm" {
   ok_actions        = var.env == "prod" ? [var.sns_topic, var.sns_topic_service_desk] : [var.sns_topic]
 
   treat_missing_data = "notBreaching"
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
 
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.app}-notify-error-alarm"
@@ -139,6 +169,16 @@ resource "aws_cloudwatch_metric_alarm" "invitation_monitor_error_alarm" {
 
   treat_missing_data = "notBreaching"
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+  
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.app}-invitation-monitor-error-alarm"
     Environment = var.env
